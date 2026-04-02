@@ -124,9 +124,23 @@ button {
   color: var(--muted);
 }
 
+.mobile-nav-card {
+  display: none;
+}
+
 .nav-links a {
   position: relative;
   font-size: 0.96rem;
+}
+
+.nav-links a:focus-visible,
+.nav-cta:focus-visible,
+.button:focus-visible,
+.menu-toggle:focus-visible,
+.filter-button:focus-visible,
+.social-link:focus-visible {
+  outline: 3px solid rgba(191, 108, 48, 0.25);
+  outline-offset: 3px;
 }
 
 .nav-links a::after {
@@ -849,20 +863,23 @@ h3 {
 
 @media (max-width: 760px) {
   .navbar {
+    position: sticky;
     gap: 12px;
     padding: 14px;
     border-radius: 24px;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    align-items: center;
+    flex-wrap: nowrap;
   }
 
   .menu-toggle {
     display: inline-flex;
+    margin-left: auto;
+    order: 3;
   }
 
   .nav-cta {
     padding: 12px 16px;
-    margin-left: auto;
+    order: 2;
   }
 
   .hero-copy,
@@ -889,21 +906,85 @@ h3 {
   }
 
   .nav-links {
-    display: none;
-    width: 100%;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px 2px 2px;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid rgba(139, 76, 30, 0.12);
+    border-radius: 26px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 240, 0.96)),
+      radial-gradient(circle at top right, rgba(191, 108, 48, 0.12), transparent 34%);
+    box-shadow: 0 24px 44px rgba(74, 60, 42, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
   }
 
   .navbar.menu-open .nav-links {
-    display: flex;
-    animation: fadeRise 0.35s ease both;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 
   .navbar.menu-open .nav-cta {
-    width: 100%;
-    margin-top: 12px;
+    box-shadow: 0 12px 24px rgba(193, 109, 47, 0.24);
+  }
+
+  .nav-links a {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(139, 76, 30, 0.08);
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    background: #fff;
+    border-color: rgba(191, 108, 48, 0.2);
+  }
+
+  .mobile-nav-card {
+    display: grid;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 18px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(244, 221, 199, 0.82), rgba(213, 230, 200, 0.72));
+    border: 1px solid rgba(139, 76, 30, 0.1);
+  }
+
+  .mobile-nav-label {
+    color: var(--accent-deep);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mobile-nav-card strong {
+    font-family: "Syne", sans-serif;
+    font-size: 1.05rem;
+  }
+
+  .mobile-nav-card p {
+    margin: 0;
+    color: #4e5666;
+    line-height: 1.65;
+    font-size: 0.92rem;
   }
 
   .hero-grid {
@@ -953,6 +1034,20 @@ h3 {
 }
 
 @media (max-width: 520px) {
+  .navbar {
+    width: min(calc(100% - 20px), var(--max));
+    padding: 12px;
+  }
+
+  .brand {
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
   .section {
     width: min(calc(100% - 20px), var(--max));
   }

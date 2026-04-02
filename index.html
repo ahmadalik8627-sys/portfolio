@@ -16,17 +16,22 @@
 <body>
   <header class="navbar">
     <a class="brand" href="#home">AAK</a>
-    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
       <span></span>
       <span></span>
       <span></span>
     </button>
-    <nav class="nav-links" aria-label="Primary navigation">
+    <nav class="nav-links" id="primary-navigation" aria-label="Primary navigation">
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
       <a href="#projects">Projects</a>
       <a href="#software">Software</a>
       <a href="#connect">Connect</a>
+      <div class="mobile-nav-card">
+        <span class="mobile-nav-label">Best for Clients</span>
+        <strong>Need a business website or redesign?</strong>
+        <p>Open the project section, review the work, then reach out directly from the connect area.</p>
+      </div>
     </nav>
     <a class="nav-cta" href="mailto:aliahmadkhichi08@gmail.com">Hire Me</a>
   </header>
@@ -303,7 +308,7 @@
   </main>
 
   <footer class="footer">
-    <p>© 2026 Ali Ahmad Khan. Crafted to present a confident and professional developer profile.</p>
+    <p>&copy; 2026 Ali Ahmad Khan. Crafted to present a confident and professional developer profile.</p>
   </footer>
 
   <script src="script.js"></script>

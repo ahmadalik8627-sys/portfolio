@@ -3,9 +3,42 @@ document.addEventListener('DOMContentLoaded', function () {
   const status = document.getElementById('copy-status');
   const navbar = document.querySelector('.navbar');
   const menuToggle = document.querySelector('.menu-toggle');
+  const navMenu = document.querySelector('.nav-links');
+  const brandLink = document.querySelector('.brand');
   const sections = document.querySelectorAll('.section');
   const filterButtons = document.querySelectorAll('.filter-button');
   const projectCards = document.querySelectorAll('.project-card, .software-card');
+  const mobileBreakpoint = window.matchMedia('(max-width: 760px)');
+
+  function setMenuState(isOpen) {
+    if (!navbar || !menuToggle || !navMenu) {
+      return;
+    }
+
+    navbar.classList.toggle('menu-open', isOpen);
+    menuToggle.classList.toggle('active', isOpen);
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    navMenu.setAttribute('aria-hidden', String(!isOpen && mobileBreakpoint.matches));
+    document.documentElement.classList.toggle('menu-open', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+  }
+
+  function scrollToSection(targetId) {
+    const targetSection = document.querySelector(targetId);
+
+    if (!targetSection) {
+      return;
+    }
+
+    const navHeight = navbar ? navbar.offsetHeight : 0;
+    const offsetTop = targetSection.offsetTop - navHeight - 18;
+
+    window.scrollTo({
+      top: Math.max(offsetTop, 0),
+      behavior: 'smooth'
+    });
+  }
 
   if (copyMail) {
     copyMail.addEventListener('click', async function () {
@@ -23,39 +56,58 @@ document.addEventListener('DOMContentLoaded', function () {
   navLinks.forEach(link => {
     link.addEventListener('click', function (e) {
       e.preventDefault();
-      const targetId = this.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
-      if (targetSection) {
-        const offsetTop = targetSection.offsetTop - 80; // Account for fixed nav
-        window.scrollTo({
-          top: offsetTop,
-          behavior: 'smooth'
-        });
-      }
-
-      if (navbar) {
-        navbar.classList.remove('menu-open');
-      }
-
-      if (menuToggle) {
-        menuToggle.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-
-      document.documentElement.classList.remove('menu-open');
-      document.body.classList.remove('menu-open');
+      scrollToSection(this.getAttribute('href'));
+      setMenuState(false);
     });
   });
 
-  if (menuToggle && navbar) {
-    menuToggle.addEventListener('click', function () {
-      const isOpen = navbar.classList.toggle('menu-open');
-      menuToggle.classList.toggle('active', isOpen);
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      document.documentElement.classList.toggle('menu-open', isOpen);
-      document.body.classList.toggle('menu-open', isOpen);
+  if (brandLink) {
+    brandLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      scrollToSection(this.getAttribute('href'));
+      setMenuState(false);
     });
   }
+
+  if (menuToggle && navbar) {
+    menuToggle.addEventListener('click', function () {
+      setMenuState(!navbar.classList.contains('menu-open'));
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    if (!navbar || !navbar.classList.contains('menu-open') || !mobileBreakpoint.matches) {
+      return;
+    }
+
+    if (!navbar.contains(event.target)) {
+      setMenuState(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && navbar && navbar.classList.contains('menu-open')) {
+      setMenuState(false);
+      menuToggle?.focus();
+    }
+  });
+
+  function handleViewportChange(event) {
+    if (!event.matches) {
+      setMenuState(false);
+      navMenu?.removeAttribute('aria-hidden');
+    } else if (navMenu) {
+      navMenu.setAttribute('aria-hidden', String(!navbar?.classList.contains('menu-open')));
+    }
+  }
+
+  if (typeof mobileBreakpoint.addEventListener === 'function') {
+    mobileBreakpoint.addEventListener('change', handleViewportChange);
+  } else if (typeof mobileBreakpoint.addListener === 'function') {
+    mobileBreakpoint.addListener(handleViewportChange);
+  }
+
+  handleViewportChange(mobileBreakpoint);
 
   const observerOptions = {
     threshold: 0.1,
