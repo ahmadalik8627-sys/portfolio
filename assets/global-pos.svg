@@ -1,0 +1,15 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="44" fill="#F8FBFF"/>
+  <rect x="74" y="74" width="1052" height="652" rx="38" fill="#FFFFFF" stroke="#C8DCF7" stroke-width="8"/>
+  <rect x="126" y="140" width="410" height="520" rx="30" fill="#24334F"/>
+  <rect x="184" y="210" width="290" height="72" rx="18" fill="#8CC4FF"/>
+  <rect x="184" y="320" width="130" height="130" rx="22" fill="#E7F2FF"/>
+  <rect x="344" y="320" width="130" height="130" rx="22" fill="#E7F2FF"/>
+  <rect x="184" y="480" width="290" height="112" rx="22" fill="#6AA9E9"/>
+  <rect x="602" y="154" width="410" height="138" rx="28" fill="#EFF6FF"/>
+  <rect x="602" y="332" width="410" height="126" rx="28" fill="#F8FBFF"/>
+  <rect x="602" y="498" width="410" height="126" rx="28" fill="#EFF6FF"/>
+  <text x="640" y="238" fill="#1E2430" font-family="Arial, sans-serif" font-size="54" font-weight="700">Global POS System</text>
+  <text x="640" y="404" fill="#50607A" font-family="Arial, sans-serif" font-size="34">Billing, inventory, and transaction flow</text>
+  <text x="640" y="570" fill="#50607A" font-family="Arial, sans-serif" font-size="34">Designed for practical business operations</text>
+</svg>

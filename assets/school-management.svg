@@ -1,0 +1,14 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="44" fill="#FFFDF7"/>
+  <rect x="72" y="72" width="1056" height="656" rx="38" fill="#FFFFFF" stroke="#E9D7B2" stroke-width="8"/>
+  <rect x="118" y="124" width="964" height="172" rx="30" fill="#3A4E3D"/>
+  <path d="M220 252L320 182L420 252" stroke="#F7E7C2" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M300 252V204H340V252" stroke="#F7E7C2" stroke-width="16" stroke-linecap="round"/>
+  <rect x="118" y="334" width="290" height="322" rx="28" fill="#F6F1E0"/>
+  <rect x="454" y="334" width="290" height="322" rx="28" fill="#FBF9F2"/>
+  <rect x="790" y="334" width="292" height="322" rx="28" fill="#F6F1E0"/>
+  <text x="486" y="228" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="52" font-weight="700">School Management System</text>
+  <text x="162" y="438" fill="#24312A" font-family="Arial, sans-serif" font-size="30">Student Records</text>
+  <text x="502" y="438" fill="#24312A" font-family="Arial, sans-serif" font-size="30">Attendance</text>
+  <text x="846" y="438" fill="#24312A" font-family="Arial, sans-serif" font-size="30">Administration</text>
+</svg>

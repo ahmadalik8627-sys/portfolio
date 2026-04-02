@@ -1,0 +1,14 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="44" fill="#FCF5EE"/>
+  <rect x="70" y="70" width="1060" height="660" rx="36" fill="#FFFDF9" stroke="#EBC6A7" stroke-width="8"/>
+  <rect x="120" y="122" width="430" height="556" rx="28" fill="#1D232F"/>
+  <circle cx="335" cy="296" r="112" fill="#D98842"/>
+  <path d="M283 394C305 354 340 328 396 312" stroke="#F8DEC6" stroke-width="18" stroke-linecap="round"/>
+  <path d="M245 448C300 402 373 374 450 370" stroke="#F8DEC6" stroke-width="18" stroke-linecap="round"/>
+  <rect x="610" y="146" width="430" height="120" rx="24" fill="#F5E2D2"/>
+  <rect x="610" y="302" width="430" height="120" rx="24" fill="#FAF3E9"/>
+  <rect x="610" y="458" width="430" height="120" rx="24" fill="#F5E2D2"/>
+  <text x="640" y="218" fill="#1D232F" font-family="Arial, sans-serif" font-size="54" font-weight="700">Fitnuss Hub</text>
+  <text x="640" y="376" fill="#3E4758" font-family="Arial, sans-serif" font-size="34">Workout plans, trainers, and energy-driven UI</text>
+  <text x="640" y="532" fill="#3E4758" font-family="Arial, sans-serif" font-size="34">Performance focused landing experience</text>
+</svg>
